@@ -1,0 +1,92 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "users-webhook",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b65ca9fd-e41b-4358-907c-a9b4899ea9ca",
+      "name": "Webhook",
+      "webhookId": "f280dd0a-a28e-4eff-94c9-1bafb606219d"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "body.users",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "f1d0bac4-aece-4501-ae55-24ea796ba24e",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://webhookbot.c-toss.com/api/bot/webhooks/a443adae-0795-4aef-b56b-0a83975931b7",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={   \"type\": \"message\",   \"text\": \"👤 {{ $json.name }} | {{ $json.role }} | Status: {{ $json.status }}\",   \"attachments\": [] }",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        400,
+        0
+      ],
+      "id": "b5863c33-a48c-42ba-86f3-3c7c9c262aec",
+      "name": "HTTP Request"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "07cc9048-7705-41fd-a2c0-a7158420fb4e",
+  "meta": {
+    "instanceId": "40cb7aed8ad7386793b4352ed9465e530bd4934e385442390c402d561f778476"
+  },
+  "nodeGroups": [],
+  "id": "E0Z3b3eUU2qhexcd",
+  "tags": []
+}

@@ -1,0 +1,68 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://webhookbot.c-toss.com/api/bot/webhooks/a443adae-0795-4aef-b56b-0a83975931b7",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={\n  \"type\": \"message\",\n  \"text\": \"{{ $now.toFormat('cccc, d MMMM yyyy') }} — {{ $json.body.text }}\",\n  \"attachments\": []\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        464,
+        112
+      ],
+      "id": "94059b0c-fdb0-45be-acab-3aee8b75c426",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "18e37a25-d955-4cda-acac-883d9f3df8c6",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "334d3ae7-6a5d-475a-874d-faceb68fda4d",
+      "name": "Webhook",
+      "webhookId": "18e37a25-d955-4cda-acac-883d9f3df8c6"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "dfebb42b-9389-4039-89b8-df9c0b45508c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "40cb7aed8ad7386793b4352ed9465e530bd4934e385442390c402d561f778476"
+  },
+  "nodeGroups": [],
+  "id": "iLgBjPsMjaT1LmLm",
+  "tags": []
+}
